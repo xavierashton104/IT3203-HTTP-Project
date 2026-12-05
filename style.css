@@ -1,9 +1,19 @@
 /* setting the font, colors, and spacing for every page of the websitwe */
+/* Include padding and borders when calculating element widths. */
+* {
+    box-sizing: border-box;
+}
+
+/* Start with a layout suitable for narrow phone screens. */
 body {
     font-family: Arial, sans-serif;
     background-color: #f5f7fa;
     color: #223047;
-    margin: 40px;
+    margin: 0 auto;
+    padding: 16px;
+    max-width: 1100px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 /* using flexbox to arrange the nav links and allow wrapping */
 nav {
@@ -89,4 +99,96 @@ figcaption {
 
 .quiz-incorrect {
     color: #9f2525;
+}
+/* On phones, stack navigation links and provide room to tap. */
+nav {
+    flex-direction: column;
+    gap: 8px;
+}
+
+nav a {
+    display: block;
+    padding: 10px 12px;
+    border: 1px solid #aab8c5;
+    border-radius: 4px;
+}
+
+/* Keep long quiz prompts inside the available width. */
+#http-quiz fieldset {
+    min-width: 0;
+}
+
+#http-quiz legend {
+    max-width: 100%;
+}
+
+/* Make text fields readable and prevent them from overflowing. */
+#http-quiz input[type="text"] {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #aab8c5;
+    border-radius: 4px;
+}
+
+/* Give each choice a larger clickable area. */
+#http-quiz label {
+    display: inline-block;
+    padding: 8px 0;
+    cursor: pointer;
+}
+
+/* Make quiz buttons comfortable to tap. */
+#http-quiz button {
+    min-height: 44px;
+    padding: 10px 16px;
+    margin: 8px 8px 8px 0;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Show a clear outline when navigating with the keyboard. */
+a:focus-visible,
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid #075c92;
+    outline-offset: 3px;
+}
+
+/* Medium screens: increase spacing and arrange the menu in rows. */
+@media (min-width: 600px) {
+    body {
+        padding: 28px;
+    }
+
+    nav {
+        flex-direction: row;
+        gap: 12px;
+    }
+}
+
+/* Larger screens: provide more generous page spacing. */
+@media (min-width: 1000px) {
+    body {
+        padding: 40px;
+    }
+
+    nav {
+        gap: 20px;
+    }
+}
+/* Keep wide tables inside the page with horizontal scrolling. */
+.table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.table-scroll table {
+    min-width: 480px;
+}
+
+.table-scroll:focus-visible {
+    outline: 3px solid #075c92;
+    outline-offset: 3px;
 }

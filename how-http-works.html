@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Main navigation links to all six pages -->
+    <!-- Main navigation links to all seven pages -->
     <nav>
     <a href="index.html">Home</a>
     <a href="how-http-works.html">How HTTP Works</a>
@@ -28,7 +28,102 @@
     <li>The server sends back a response.</li>
     <li>The browser uses the response to display the content.</li>
 </ol>
-<h2>One Page, Multiple Request</h2>
-<p>When you open my homepage, the browser request <strong>index.html</strong> from Github. The HTML then tells the browser where to find <strong>style.css</strong> and <strong>http-diagram.png</strong>. If the browser doesn't already have copies of those files, then it'll send a separate request for them. That's why opening one page can involve more than one HTTP request.</p>
+<!-- Uses this website to explain separate resource requests. -->
+<h2>One Page, Multiple Requests</h2>
+<p>
+    When you open my published homepage, the browser requests
+    <strong>index.html</strong> from GitHub Pages. The HTML tells
+    the browser where to find <strong>style.css</strong> and
+    <strong>http-diagram.png</strong>. If the browser does not
+    already have usable cached copies, it sends separate requests
+    for those files. Opening one page can therefore involve
+    several HTTP requests.
+</p>
+
+<!-- Explains the information carried in an HTTP request. -->
+<h2>What Is in a Request?</h2>
+<p>
+    An HTTP request identifies a resource and the action the client
+    wants to perform. It also includes headers that provide
+    information about the request. Some requests include a body
+    containing data sent to the server.
+</p>
+<ul>
+    <li><strong>Method:</strong> Identifies the requested action,
+        such as GET or POST.</li>
+    <li><strong>Request target:</strong> Identifies the resource,
+        such as /index.html.</li>
+    <li><strong>Headers:</strong> Carry information such as
+        the host being contacted or the content types accepted.</li>
+    <li><strong>Body:</strong> May contain submitted information,
+        such as data sent through a form.</li>
+</ul>
+
+<h3>Common Request Methods</h3>
+<ul>
+    <li><strong>GET:</strong> Requests a representation of a resource,
+        such as an HTML page or image.</li>
+    <li><strong>POST:</strong> Sends data to a resource for processing,
+        such as submitting a registration form.</li>
+    <li><strong>PUT:</strong> Creates or replaces the target resource
+        with the supplied content.</li>
+    <li><strong>DELETE:</strong> Requests removal of the target resource.</li>
+</ul>
+<p>
+    The server must support and authorize the requested action.
+    Choosing DELETE, for example, does not automatically give
+    someone permission to remove a resource.
+</p>
+
+<!-- Explains how a response describes the outcome of a request. -->
+<h2>What Is in a Response?</h2>
+<p>
+    A response contains a status code, headers, and sometimes a body.
+    The status code describes the result of the request. Headers
+    describe the response, while the body may contain the requested
+    HTML, an image, or an error message.
+</p>
+<p>
+    For example, a successful request for my homepage could return
+    <strong>200 OK</strong> and a <strong>Content-Type</strong>
+    header identifying the body as HTML. The browser then reads
+    that HTML to build the page.
+</p>
+
+<h3>Understanding Status Codes</h3>
+<ul>
+    <li><strong>1xx — Informational:</strong> Provides an interim
+        update while the request is being handled.</li>
+    <li><strong>2xx — Success:</strong> Indicates successful handling.
+        For example, 200 means OK.</li>
+    <li><strong>3xx — Redirection:</strong> Indicates that further
+        action is needed. For example, 301 points to a permanent
+        new address.</li>
+    <li><strong>4xx — Client errors:</strong> Indicates a problem
+        with the request. For example, 404 means the requested
+        resource was not found.</li>
+    <li><strong>5xx — Server errors:</strong> Indicates a server-side
+        failure. For example, 500 means Internal Server Error.</li>
+</ul>
+
+<h2>A Troubleshooting Example</h2>
+<p>
+    If my homepage opens but its diagram does not appear, the HTML
+    request may have succeeded while the image request failed.
+    A 404 response for the image would suggest checking its filename
+    and folder path. This shows why checking individual requests
+    is more useful than assuming the entire website is broken.
+</p>
+
+<!-- Links readers to the sources supporting this page. -->
+<h2>Sources for This Page</h2>
+<ul>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages">
+        MDN: HTTP Messages</a></li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods">
+        MDN: HTTP Request Methods</a></li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">
+        MDN: HTTP Response Status Codes</a></li>
+</ul>
 </body>
 </html>
